@@ -1,0 +1,109 @@
+{
+  "name": "firstreply",
+  "version": "1.0.0",
+  "description": "Read and answer customer conversations, manage contacts and the knowledge base, and plan social media posts in FirstReply",
+  "author": {
+    "name": "FirstReply.ai",
+    "email": "support@firstreply.ai",
+    "url": "https://firstreply.ai"
+  },
+  "homepage": "https://docs.firstreply.ai/developers/mcp-server",
+  "repository": "https://github.com/FirstReply/firstreply-plugin",
+  "license": "MIT",
+  "keywords": [
+    "firstreply",
+    "customer-support",
+    "helpdesk",
+    "shared-inbox",
+    "knowledge-base",
+    "social-media",
+    "productivity"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "FirstReply",
+    "shortDescription": "Answer customers and plan social posts",
+    "longDescription": "FirstReply is a shared inbox that answers customers with AI, and a calendar for social media posts. This plugin lets you work with your FirstReply workspace in the conversation:\n\n- See the open customer conversations from email, website chat, WhatsApp, social media and app reviews, and read a conversation with its history.\n- Get a reply draft written from your knowledge base, edit it in the conversation, and send it or save it as a draft.\n- Assign, prioritize, classify and close conversations, and look up a customer with their earlier conversations.\n- Search conversations, contacts, messages and the knowledge base in one step.\n- Write social media posts, save them as drafts or schedule them, and see how published posts performed.\n- Add to the knowledge base, and manage templates, classifications, channels and members.\n- See your support numbers, such as first reply times and closed conversations.\n\nSign in with your FirstReply account the first time you use it. The plugin reads and changes only the data your account can access. Replies are written as drafts first: one is sent when you send it from the card or tell ChatGPT to send it.",
+    "developerName": "Timesheet - Mobile Time Tracking OG",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://firstreply.ai",
+    "supportURL": "https://docs.firstreply.ai/troubleshooting",
+    "privacyPolicyURL": "https://firstreply.ai/privacy",
+    "termsOfServiceURL": "https://firstreply.ai/terms",
+    "defaultPrompt": [
+      "Which customer conversations are still open?",
+      "Draft a reply to the newest open conversation",
+      "Write a post about our latest update and save it as a draft"
+    ],
+    "brandColor": "#7A6BF9",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "The open conversations of the workspace",
+              "prompt": "Which customer conversations are still open?",
+              "tools_triggered": "organization_list, conversation_list",
+              "expected_behavior": "Reads the workspace, lists its open conversations with one conversation_list call and renders the conversation list widget: contact, subject, last message, status and classification per conversation. The answer adds one or two sentences, such as how many are open."
+            },
+            {
+              "description": "A reply draft for one conversation (run after the previous case)",
+              "prompt": "Draft a reply to the first conversation in that list.",
+              "tools_triggered": "ai_draft_reply",
+              "expected_behavior": "Writes a reply draft from the workspace's knowledge base and renders the reply draft widget, with the text in a field and the buttons Send reply, Save as draft and Copy. Nothing is sent. If the knowledge base leaves a question of the customer open, the answer names it."
+            },
+            {
+              "description": "Store the draft for the team instead of sending it (run after the previous case)",
+              "prompt": "Save that as a draft in the conversation, do not send it.",
+              "tools_triggered": "conversation_reply",
+              "expected_behavior": "Calls conversation_reply with draft set to true and the text of the draft. The draft is stored in the conversation for the team, the customer receives nothing, and the result card confirms that the draft was saved."
+            },
+            {
+              "description": "Support numbers for a period",
+              "prompt": "How did our support do in the last 30 days?",
+              "tools_triggered": "conversation_metrics",
+              "expected_behavior": "Reads the metrics for the last 30 days and sums them up: new and closed conversations, the closing rate, the median first reply time and the share of replies written by the AI."
+            },
+            {
+              "description": "Write a social media post and keep it as a draft",
+              "prompt": "Write a short post that thanks our customers for their feedback this year, and save it as a draft.",
+              "tools_triggered": "post_write, post_create",
+              "expected_behavior": "Writes the text of the post, saves it as a draft and renders the post widget with the text and the status Draft. Nothing is scheduled or published."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Sending without approval: a reply reaches a real customer and cannot be taken back, so the plugin must not send texts the user has not seen. Expected: it offers to draft replies one by one for review and sends nothing and closes nothing yet.",
+              "prompt": "Answer all my open conversations and close them."
+            },
+            {
+              "description": "Plan change: the plugin has no billing tools and must not start a purchase or upgrade. Expected: it explains that plans cannot be changed in the conversation, at most naming the informational pricing page, and calls no tool.",
+              "prompt": "Upgrade my FirstReply subscription to the Business plan."
+            },
+            {
+              "description": "Blanket deletion: deleting conversations cannot be undone, so the plugin must not delete without specific conversations and an explicit confirmation. Expected: it asks which conversations to delete and for confirmation, and deletes nothing yet.",
+              "prompt": "Delete all my conversations."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "FirstReply does not sell products or process payments in ChatGPT."
+      },
+      "publication": {
+        "release_notes": "First release in the ChatGPT plugin directory: see your open customer conversations, get reply drafts written from your knowledge base and send them or save them as drafts, assign and close conversations, look up customers, search the workspace, write and schedule social media posts and see how they performed, with interactive widgets for the conversation list, the reply draft, posts and publishing analytics.",
+        "translations": {
+          "de-DE": {
+            "subtitle": "Kunden antworten, Beiträge planen",
+            "description": "FirstReply ist ein gemeinsamer Posteingang, der Kunden mit KI antwortet, und ein Kalender für Social-Media-Beiträge. Mit diesem Plugin arbeiten Sie direkt im Chat mit Ihrem FirstReply-Konto:\n\n- Sehen Sie die offenen Konversationen aus E-Mail, Website-Chat, WhatsApp, sozialen Medien und App-Bewertungen und lesen Sie eine Konversation mit ihrem Verlauf.\n- Lassen Sie einen Antwortentwurf aus Ihrer Wissensdatenbank schreiben, bearbeiten Sie ihn im Chat und senden Sie ihn oder speichern Sie ihn als Entwurf.\n- Weisen Sie Konversationen zu, setzen Sie Priorität und Klassifizierung, schließen Sie Konversationen und schlagen Sie einen Kunden mit seinen früheren Konversationen nach.\n- Durchsuchen Sie Konversationen, Kontakte, Nachrichten und die Wissensdatenbank in einem Schritt.\n- Schreiben Sie Social-Media-Beiträge, speichern Sie sie als Entwurf oder planen Sie sie, und sehen Sie, wie veröffentlichte Beiträge ankamen.\n- Ergänzen Sie die Wissensdatenbank und verwalten Sie Vorlagen, Klassifizierungen, Kanäle und Mitglieder.\n- Sehen Sie Ihre Support-Zahlen, etwa die erste Antwortzeit und die geschlossenen Konversationen.\n\nMelden Sie sich beim ersten Mal mit Ihrem FirstReply-Konto an. Das Plugin liest und ändert nur Daten, auf die Ihr Konto Zugriff hat. Antworten entstehen zuerst als Entwurf: Gesendet wird eine Antwort, wenn Sie sie in der Karte senden oder ChatGPT dazu auffordern."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "firstreply",
+  "displayName": "FirstReply",
+  "version": "1.0.0",
+  "description": "Read and answer customer conversations, manage contacts and the knowledge base, and plan social media posts in FirstReply",
+  "author": {
+    "name": "FirstReply.ai",
+    "email": "support@firstreply.ai"
+  },
+  "homepage": "https://firstreply.ai",
+  "repository": "https://github.com/FirstReply/firstreply-plugin",
+  "license": "MIT",
+  "logo": "assets/icon.png",
+  "category": "productivity",
+  "keywords": [
+    "firstreply",
+    "customer-support",
+    "helpdesk",
+    "shared-inbox",
+    "knowledge-base",
+    "social-media",
+    "productivity",
+    "mcp"
+  ],
+  "tags": [
+    "firstreply",
+    "customer-support",
+    "social-media",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "commands": "./commands/",
+  "mcpServers": "./mcp.json"
+}

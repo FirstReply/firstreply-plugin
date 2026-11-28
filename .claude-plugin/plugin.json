@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "firstreply",
+  "displayName": "FirstReply",
+  "version": "1.0.0",
+  "description": "Read and answer customer conversations, manage contacts and the knowledge base, and plan social media posts in FirstReply",
+  "author": {
+    "name": "FirstReply.ai",
+    "email": "support@firstreply.ai",
+    "url": "https://firstreply.ai"
+  },
+  "homepage": "https://firstreply.ai",
+  "repository": "https://github.com/FirstReply/firstreply-plugin",
+  "license": "MIT",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://docs.firstreply.ai/developers/mcp-server",
+  "supportUrl": "https://docs.firstreply.ai/troubleshooting",
+  "privacyPolicyUrl": "https://firstreply.ai/privacy",
+  "termsOfServiceUrl": "https://firstreply.ai/terms",
+  "keywords": [
+    "firstreply",
+    "customer-support",
+    "helpdesk",
+    "shared-inbox",
+    "knowledge-base",
+    "social-media",
+    "productivity",
+    "mcp"
+  ]
+}

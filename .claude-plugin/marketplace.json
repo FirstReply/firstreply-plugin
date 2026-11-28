@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "firstreply",
+  "description": "Official Claude Code plugins published by FirstReply.ai",
+  "owner": {
+    "name": "FirstReply.ai",
+    "email": "support@firstreply.ai"
+  },
+  "plugins": [
+    {
+      "name": "firstreply",
+      "displayName": "FirstReply",
+      "description": "Read and answer customer conversations, manage contacts and the knowledge base, and plan social media posts in FirstReply",
+      "version": "1.0.0",
+      "source": ".",
+      "homepage": "https://firstreply.ai",
+      "repository": "https://github.com/FirstReply/firstreply-plugin",
+      "license": "MIT",
+      "keywords": [
+        "firstreply",
+        "customer-support",
+        "helpdesk",
+        "shared-inbox",
+        "knowledge-base",
+        "social-media",
+        "productivity",
+        "mcp"
+      ],
+      "category": "productivity"
+    }
+  ]
+}
