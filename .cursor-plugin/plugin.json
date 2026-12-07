@@ -1,7 +1,7 @@
 {
   "name": "firstreply",
   "displayName": "FirstReply",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Read and answer customer conversations, manage contacts and the knowledge base, and plan social media posts in FirstReply",
   "author": {
     "name": "FirstReply.ai",

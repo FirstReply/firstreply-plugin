@@ -117,7 +117,7 @@ The cards are in English and German and follow the language of the app.
 | **Contacts** | Look up, create, and update customers and their custom fields |
 | **AI** | Reply drafts from the knowledge base, free prompts, translations, and a test of how an incoming message would be handled |
 | **Knowledge base** | Search, add, and update entries; add website and helpdesk sources and sync them |
-| **Social posts** | Write, save, schedule, and move posts; upload media; read metrics, comments, and analytics |
+| **Social posts** | Write, save, schedule, and move posts; upload media and a cover image for a video; add a first comment on Facebook, Instagram, LinkedIn, and YouTube; read metrics, comments, and analytics |
 | **Channels** | List, test, create, and update channels; start the sign-in for a social account |
 | **Workspace** | Members, classifications, templates, saved prompts, filters, webhooks, and API keys |
 | **Statistics** | Opened and closed conversations, first reply times, the share of AI replies, numbers per member, channel, and classification |

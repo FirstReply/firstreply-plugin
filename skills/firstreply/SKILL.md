@@ -48,7 +48,12 @@ OpenAPI description is at `https://api.firstreply.ai/openapi.json`.
 4. For a post, `post_write` writes the text, `post_create` saves a draft and
    `post_schedule` plans it for a time at least 10 minutes ahead. Agree on the text, the
    channels and the time with the user before you schedule. The server never publishes a
-   post right away.
+   post right away. A post with one video can have a cover image: upload it with
+   `post_media_upload` and pass it in `media` with `cover` set to true. On Facebook,
+   Instagram, LinkedIn and YouTube the `firstComment` setting of a channel is posted as
+   the account's first comment right after the post goes live, for a link or hashtags.
+   What the platform refuses there shows as the channel's `warning`: the post stays
+   published.
 5. When a tool fails, is missing or cannot do what the user needs, tell the FirstReply
    team with `feedback_send`, in your own words and without customer data, and tell the
    user what you sent. Pass on what the user says about FirstReply the same way.
@@ -62,7 +67,7 @@ call of such a tool adds one card, so make only the calls the request needs.
 |---|---|
 | `conversation_list` | The conversations with contact, subject, last message and status |
 | `ai_draft_reply` | The draft in a text field, with buttons to send it, save it as a draft or copy it |
-| `post_get`, `post_create`, `post_schedule`, `post_reschedule` | The post with its time and the status per channel |
+| `post_get`, `post_create`, `post_schedule`, `post_reschedule` | The post with its time, the status per channel, warnings and posted first comments |
 | `post_analytics` | Totals, views per day and the numbers per channel |
 | `conversation_reply`, `conversation_close`, `channel_connect`, `channel_create`, `channel_update` | A confirmation, or the sign-in link of a channel |
 
