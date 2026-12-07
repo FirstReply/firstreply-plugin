@@ -39,8 +39,9 @@ OpenAPI description is at `https://api.firstreply.ai/openapi.json`.
    several organizations, use the one the user names and ask when that is unclear.
 2. Read before you write: `conversation_list`, `conversation_get` and
    `conversation_messages` for the inbox, `conversation_thread` for a conversation with
-   all of its messages in one call, `search` across everything, `knowledge_search` for
-   what the team has documented.
+   all of its messages in one call, `search` across everything, `knowledge_retrieve` for
+   what the knowledge base says about a question (`knowledge_search` finds entries by
+   their words).
 3. For an answer to a customer, write a draft with `ai_draft_reply` and show it to the
    user. Its `openQuestions` are the customer's questions the knowledge base does not
    answer: get the answer from the user before the reply goes out. Send with
